@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBA Academy | Banking • Business • Analytics</title>
+<style>
+:root{--green:#10b981;--deep:#064e3b;--black:#080d0a;--bg:#f3f7f4;--ink:#17231c;--muted:#65736a;--line:#dfe9e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--black);color:white;padding:16px max(5%,calc((100% - 1200px)/2));display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+.menu-wrap{position:relative;flex:0 0 auto}
+.menu-toggle{width:42px;height:38px;border:0;background:transparent;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:#173126;outline:1px solid #34d399}
+.menu-toggle span{display:block;width:25px;height:3px;border-radius:4px;background:#fff}
+.menu-dropdown{display:none;position:absolute;top:48px;left:0;min-width:220px;background:#0b1710;border:1px solid #28533b;border-radius:12px;padding:8px;box-shadow:0 12px 30px #0005;z-index:20}
+.menu-dropdown.open{display:block}
+.menu-dropdown button{display:block;width:100%;text-align:left;background:transparent;color:#e5f5eb;border:0;border-radius:8px;padding:12px;cursor:pointer;font-weight:650}
+.menu-dropdown button:hover{background:#173126;color:#6ee7b7}
+.brand{font-weight:900;font-size:23px;color:#34d399;white-space:nowrap}.brand small{display:block;font-size:9px;letter-spacing:1.6px;color:#d3e3d9}
+nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}nav button{background:transparent;color:#d6e2da;border:0;padding:10px;border-radius:8px;cursor:pointer}nav button:hover,nav button.active{background:#173126;color:#6ee7b7}
+.hero{background:linear-gradient(120deg,#07120c,#0b3524);color:white;padding:58px 6%;display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:12px 0}.hero p{color:#c3d5ca;line-height:1.7;max-width:700px}.tag{color:#6ee7b7;font-weight:800;letter-spacing:2px;font-size:12px}
+.hero-card{background:#10281c;border:1px solid #28533b;border-radius:18px;padding:25px}.hero-card strong{font-size:30px;color:#6ee7b7}
+main{max-width:1200px;margin:32px auto;padding:0 20px}.intro{color:var(--muted);line-height:1.65}.layout{display:grid;grid-template-columns:270px 1fr;gap:22px;margin-top:24px}
+aside,.panel,.course-card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 25px #102b1a0a}
+aside{padding:16px;height:max-content;position:sticky;top:90px}aside h3{margin:6px 8px 14px}.course-btn{display:block;width:100%;text-align:left;border:0;background:white;padding:13px;border-radius:10px;cursor:pointer;color:#314238;font-weight:700}.course-btn.active,.course-btn:hover{background:#e8f8ef;color:#087344}
+.content{min-width:0}.panel{padding:22px;margin-bottom:18px}.panel h2{margin:0 0 8px}.muted{color:var(--muted)}.levels{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.level{border:1px solid var(--line);background:white;padding:9px 15px;border-radius:99px;cursor:pointer}.level.active{background:var(--deep);color:white;border-color:var(--deep)}
+.lesson-list{display:grid;gap:10px}.lesson{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}.lesson button,.primary{background:var(--green);color:#052415;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+.lesson-detail{display:none}.lesson-detail.show{display:block}.lesson-detail h2{margin-top:0}.lesson-detail p{line-height:1.7}.diagram{background:#f0faf4;border:1px dashed #8cc9a5;border-radius:12px;padding:18px;margin:15px 0;text-align:center;overflow:auto}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.node{background:white;border:1px solid #9bcdb0;padding:12px 15px;border-radius:9px;font-weight:700}.arrow{font-size:22px;color:#087344}
+.example{background:#fff9e8;border-left:4px solid #e5aa25;padding:14px;border-radius:8px;margin:14px 0;line-height:1.6}.formula{font-family:Georgia,serif;font-size:18px;background:#f2f5f3;padding:13px;border-radius:9px;display:inline-block}
+.resource{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.resource a{display:inline-block;text-decoration:none;color:#087344;border:1px solid #b8ddc6;padding:10px 13px;border-radius:9px;font-weight:700}.resource a:hover{background:#e8f8ef}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.course-card{padding:18px}.course-card h3{margin:8px 0}.course-card p{color:var(--muted);line-height:1.5;font-size:14px}
+.notice{background:#eef6ff;border-left:4px solid #4285d4;padding:13px;border-radius:8px;line-height:1.6}
+footer{text-align:center;background:#060a07;color:#aebdb3;padding:26px;margin-top:45px}
+@media(max-width:850px){header{flex-wrap:wrap}nav{margin-left:0}.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.lesson{align-items:flex-start;flex-direction:column}.hero{padding:40px 6%}header{padding:14px 5%;gap:10px}.brand{font-size:20px}.brand small{font-size:8px}nav button{padding:8px;font-size:12px}}
+
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.leader-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #102b1a0a}
+.leader-card img{width:100%;height:190px;object-fit:cover;background:#e8f3ec}
+.leader-card .leader-body{padding:16px}.leader-card h3{margin:0 0 5px}.leader-card p{line-height:1.55;color:var(--muted);font-size:14px}
+.leader-card details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.leader-card summary{cursor:pointer;color:#087344;font-weight:800}
+.leader-card details p{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMainMenu()"><span></span><span></span><span></span></button><div class="menu-dropdown" id="mainMenu"><button onclick="menuGo('academy')">BBA Academy & Courses</button><button onclick="menuGo('roadmap')">Learning Roadmap</button><button onclick="menuGo('resources')">University Resources</button><button onclick="menuGo('journeys')">Top Business Leaders’ Journeys</button><button onclick="menuGo('marketnews')">Latest Business & Stock News</button><button onclick="menuGo('historical')">Historical Stock Market & Company Performance</button></div></div><div class="brand">BBA<small>BANKING • BUSINESS • ANALYTICS</small></div>
+<nav><button class="active" onclick="showView('academy',this)">Academy</button><button onclick="showView('roadmap',this)">Learning Roadmap</button><button onclick="showView('resources',this)">University Resources</button></nav></header>
+<section class="hero"><div><div class="tag">STUDENT LEARNING PLATFORM</div><h1>Learn from the basics.<br><span style="color:#34d399">Master the advanced.</span></h1><p>Structured lessons in Banking, Business, E-Business, Financial Literacy and Business Analytics. Learn concepts, study diagrams, solve examples and continue with expert video lectures.</p></div><div class="hero-card"><div class="tag">YOUR LEARNING PATH</div><strong>Beginner → Intermediate → Advanced</strong><p>Understand first. Practise next. Apply your knowledge to real business situations.</p></div></section>
+<main>
+<div id="academy">
+<h2>BBA Learning Academy</h2><p class="intro">Choose a subject and level. Open any topic to read its explanation, view a concept diagram, work through an example and find a related YouTube lecture. The video links open topic-specific searches so you can choose the most suitable lecture and language.</p>
+<div class="layout"><aside><h3>Courses</h3><div id="courseMenu"></div></aside><div class="content">
+<div class="panel" id="courseIntro"><h2>Banking</h2><p class="muted">A structured path from banking fundamentals to advanced banking and risk concepts.</p></div>
+<div class="levels"><button class="level active" onclick="setLevel('Beginner',this)">Beginner</button><button class="level" onclick="setLevel('Intermediate',this)">Intermediate</button><button class="level" onclick="setLevel('Advanced',this)">Advanced</button></div>
+<div class="panel"><h3>Course topics</h3><div class="lesson-list" id="lessonList"></div></div>
+<div class="panel lesson-detail" id="lessonDetail"></div>
+</div></div></div>
+
+<div id="marketnews" style="display:none">
+ <div class="panel">
+  <h2>Live Business & Stock Market News</h2>
+  <p class="intro">Latest headlines from news publishers. Refresh to check for updates. Open each story at its original publisher.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0">
+   <button class="primary" onclick="loadMarketNews()">↻ Refresh news</button>
+   <span class="muted" id="newsUpdated">Not refreshed yet</span>
+  </div>
+  <div class="levels" style="margin-bottom:16px">
+   <button class="level active" onclick="loadNewsFeed('business',this)">Business</button>
+   <button class="level" onclick="loadNewsFeed('india',this)">India markets</button>
+   <button class="level" onclick="loadNewsFeed('world',this)">Global markets</button>
+   <button class="level" onclick="loadNewsFeed('companies',this)">Company news</button>
+  </div>
+  <div id="liveNewsList" class="lesson-list"><div class="notice">Latest publisher-linked headlines will appear here.</div></div>
+ </div>
+ <div class="panel">
+  <h3>Search news for any company</h3>
+  <p class="muted">Enter a company name or ticker to find its latest business and stock news.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <input id="companyNewsQuery" placeholder="Example: Apple, Reliance, Microsoft" style="flex:1;min-width:220px;padding:12px;border:1px solid var(--line);border-radius:9px">
+   <button class="primary" onclick="searchCompanyNews()">Search company news</button>
+  </div>
+  <div class="resource" style="margin-top:14px">
+   <a href="https://www.google.com/finance/" target="_blank" rel="noopener">Google Finance – market quotes</a>
+   <a href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener">NSE – live market data</a>
+   <a href="https://www.bseindia.com/markets/MarketInfo/MarketInfo.aspx" target="_blank" rel="noopener">BSE – market information</a>
+  </div>
+ </div>
+ <div class="notice">Accuracy note: Headlines are fetched from Google News RSS through a public feed service and may be delayed or temporarily unavailable. This feed does not provide verified real-time prices for every stock. Use official exchange pages for quotes. Educational information only, not investment advice.</div>
+</div>
+ <div id="historical" style="display:none">
+ <div class="panel" id="historyPanel">
+  <h2>Historical Stock Market & Company Performance</h2>
+  <p class="intro">Explore historical price movements for Indian and US market indices, and search for listed companies by their TradingView exchange ticker. Select a period to study long-term rises and falls.</p>
+  <div class="notice" style="margin:14px 0">Data is supplied by the embedded TradingView chart. Availability, delay, historical depth and exchange coverage vary by instrument and data provider. This is not a complete archive of every company worldwide, and it does not guarantee audited annual profit/loss figures.</div>
+  <h3>Market index quick view</h3>
+  <div class="resource" style="margin:12px 0 18px">
+   <button class="level" onclick="setHistorySymbol('NSE:NIFTY','NIFTY 50 · India')">NIFTY 50</button>
+   <button class="level" onclick="setHistorySymbol('BSE:SENSEX','SENSEX · India')">BSE SENSEX</button>
+   <button class="level" onclick="setHistorySymbol('SP:SPX','S&P 500 · USA')">S&P 500</button>
+   <button class="level" onclick="setHistorySymbol('NASDAQ:NDX','NASDAQ 100 · USA')">NASDAQ 100</button>
+   <button class="level" onclick="setHistorySymbol('DJ:DJI','Dow Jones · USA')">Dow Jones</button>
+  </div>
+  <h3>Search a listed company</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+   <select id="historyMarket" style="padding:12px;border:1px solid var(--line);border-radius:9px"><option value="NSE">India · NSE</option><option value="BSE">India · BSE</option><option value="NASDAQ">USA · NASDAQ</option><option value="NYSE">USA · NYSE</option></select>
+   <input id="historyTicker" placeholder="Ticker e.g. RELIANCE / TCS / AAPL / MSFT" style="flex:1;min-width:230px;padding:12px;border:1px solid var(--line);border-radius:9px">
+   <button class="primary" onclick="searchHistoryTicker()">Load company chart</button>
+  </div>
+  <p class="muted" style="font-size:13px">Enter the exchange ticker, not just the company name. Examples: RELIANCE (NSE), TCS (NSE), AAPL (NASDAQ), MSFT (NASDAQ), KO (NYSE). Confirm the exact symbol on the chart provider if it does not load.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 10px">
+   <b>Historical period:</b>
+   <button class="level active" data-period="12M" onclick="setHistoryPeriod('12M',this)">1 Year</button>
+   <button class="level" data-period="36M" onclick="setHistoryPeriod('36M',this)">3 Years</button>
+   <button class="level" data-period="60M" onclick="setHistoryPeriod('60M',this)">5 Years</button>
+   <button class="level" data-period="84M" onclick="setHistoryPeriod('84M',this)">7 Years</button>
+   <button class="level" data-period="120M" onclick="setHistoryPeriod('120M',this)">10 Years</button>
+  </div>
+  <p id="historyCaption" class="muted">NIFTY 50 · India — 1 Year view</p>
+  <div id="historyChart" style="height:560px;min-height:430px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"></div>
+  <div class="resource" style="margin-top:12px"><a id="historySourceLink" href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener">Open this chart at TradingView ↗</a><a href="https://www.nseindia.com/market-data/live-equity-market" target="_blank" rel="noopener">NSE official market data ↗</a><a href="https://www.bseindia.com/markets/MarketInfo/MarketInfo.aspx" target="_blank" rel="noopener">BSE official market data ↗</a></div>
+ </div>
+ <div class="panel">
+  <h3>Profit / loss learning calculator</h3>
+  <p class="muted">Enter the historical purchase price, a comparison price from the chart, and quantity. This calculator uses only the values you enter; it does not fetch or invent a live quote.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0">
+   <label>Purchase price<input id="plBuy" type="number" min="0" step="any" placeholder="e.g. 100" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px"></label>
+   <label>Comparison price<input id="plNow" type="number" min="0" step="any" placeholder="e.g. 125" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px"></label>
+   <label>Quantity<input id="plQty" type="number" min="0" step="1" placeholder="e.g. 10" style="display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px"></label>
+  </div>
+  <button class="primary" onclick="calculateHistoryPL()">Calculate learning example</button>
+  <div id="plResult" class="example" style="margin-top:14px">Enter values to calculate an illustrative profit or loss before costs, taxes and dividends.</div>
+ </div>
+ </div>
+ </div>
+
+<div id="roadmap" style="display:none"><div class="panel"><h2>Suggested student roadmap</h2><p class="intro">Follow the sequence below. Build foundations before moving to advanced topics.</p><div class="lesson-list">
+<div class="lesson"><div><b>Stage 1 — Foundations</b><p class="muted">Banking basics, business concepts, accounting, digital commerce and spreadsheet skills.</p></div></div>
+<div class="lesson"><div><b>Stage 2 — Applied knowledge</b><p class="muted">Loans and credit, marketing, e-commerce operations, financial statements, descriptive statistics and KPIs.</p></div></div>
+<div class="lesson"><div><b>Stage 3 — Advanced analysis</b><p class="muted">Bank risk, corporate strategy, digital payments and security concepts, valuation, forecasting and dashboard projects.</p></div></div>
+<div class="lesson"><div><b>Stage 4 — Portfolio projects</b><p class="muted">Prepare a bank performance report, a business plan, an e-commerce case study and an analytics dashboard using sample data.</p></div></div>
+</div></div></div>
+<div id="resources" style="display:none"><div class="panel"><h2>University & professional learning resources</h2><p class="intro">These are additional learning resources. Some university programmes are paid; the linked open lecture materials are separate from paid certificate programmes.</p>
+<div class="lesson"><div><b>Yale University — Financial Markets</b><p class="muted">Professor Robert Shiller: financial institutions, banking, risk, diversification and behavioural finance.</p><a href="https://openmedia.yale.edu/projects/iphone/departments/econ/econ252.html" target="_blank" rel="noopener">Open Yale lecture series ↗</a> · <a href="https://www.youtube.com/watch?v=D3aHciiVdvQ" target="_blank" rel="noopener">YouTube lecture ↗</a></div></div>
+<div class="lesson"><div><b>Harvard Business School — Financial Accounting</b><p class="muted">Financial statements, accounting equation, transactions and business performance. Official online course may require payment.</p><a href="https://online.hbs.edu/courses/financial-accounting" target="_blank" rel="noopener">Official HBS course ↗</a></div></div>
+<div class="lesson"><div><b>Harvard Business School — Core Business Essentials</b><p class="muted">Business analytics, strategy and financial accounting syllabus.</p><a href="https://online.hbs.edu/courses/core-business-essentials" target="_blank" rel="noopener">Official HBS programme ↗</a></div></div>
+<div class="lesson"><div><b>MIT OpenCourseWare — Finance mathematics</b><p class="muted">Academic lectures on mathematical ideas used in finance.</p><a href="https://www.youtube.com/watch?v=b8u2CQLQBVU" target="_blank" rel="noopener">MIT lecture on YouTube ↗</a></div></div>
+<div class="notice">BBA is an independent student learning project. These links do not imply affiliation, endorsement or certification by Yale, Harvard or MIT.</div></div></div>
+
+<div id="journeys" style="display:none">
+  <div class="panel">
+    <h2>Top Business Leaders’ Journeys</h2>
+    <p class="intro">Learn how entrepreneurs from India and around the world built businesses that became successful. Each story highlights their background, first steps, challenges, growth and the business today. Their starting points were different, so the stories do not claim that every person literally started with nothing.</p>
+    <div class="leader-grid">
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dhirubhai_Ambani.jpg" alt="Dhirubhai Ambani" onerror="this.style.display='none'"><div class="leader-body"><h3>Dhirubhai Ambani</h3><p>India · Reliance Industries</p><details><summary>Read his journey</summary><p><b>Early life:</b> Born in a modest family in Gujarat. He went to Aden as a young man and worked in trading-related roles.</p><p><b>Beginning:</b> Returned to India and started a small trading business, later moving into textiles.</p><p><b>Challenges and growth:</b> Built relationships with suppliers and customers, expanded manufacturing and developed a wider investor base. Reliance grew into a major Indian conglomerate.</p><p><b>Business today:</b> Reliance Industries operates across energy, retail, telecom and other sectors. The company is now led by a professional and family management structure.</p><p><b>Lesson:</b> Learn the market, build trust and scale step by step.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Falguni_Nayar.jpg" alt="Falguni Nayar" onerror="this.style.display='none'"><div class="leader-body"><h3>Falguni Nayar</h3><p>India · Nykaa</p><details><summary>Read her journey</summary><p><b>Early life:</b> Studied commerce and built a long career in finance and investment banking.</p><p><b>Beginning:</b> Founded Nykaa in 2012, after years of professional experience, to address the opportunity for a trusted beauty and personal-care platform.</p><p><b>Challenges and growth:</b> Developed online retail, product discovery and later physical stores, while building brand and customer trust.</p><p><b>Business today:</b> Nykaa is a well-known Indian beauty and lifestyle retailer listed on Indian stock exchanges.</p><p><b>Lesson:</b> Industry experience can help identify a real customer problem.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kalpana_Saroj.jpg" alt="Kalpana Saroj" onerror="this.style.display='none'"><div class="leader-body"><h3>Kalpana Saroj</h3><p>India · Kamani Tubes</p><details><summary>Read her journey</summary><p><b>Early life:</b> Faced significant social and economic barriers while growing up in Maharashtra.</p><p><b>Beginning:</b> Built small businesses and gradually developed experience in entrepreneurship and finance.</p><p><b>Challenges and growth:</b> Became known for taking over and helping revive the struggling Kamani Tubes business through restructuring and sustained work.</p><p><b>Business today:</b> Her entrepreneurial story is associated with the revival of Kamani Tubes; verify current company status separately before treating it as a current market leader.</p><p><b>Lesson:</b> Persistence, negotiation and operational discipline matter.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Howard_Schultz_2011.jpg" alt="Howard Schultz" onerror="this.style.display='none'"><div class="leader-body"><h3>Howard Schultz</h3><p>USA · Starbucks</p><details><summary>Read his journey</summary><p><b>Early life:</b> Grew up in a working-class family in Brooklyn and studied communications.</p><p><b>Beginning:</b> Joined Starbucks when it was a small coffee-bean retailer, then developed a vision for coffeehouse experiences after visiting Italy.</p><p><b>Challenges and growth:</b> Raised funding, built a coffeehouse model and expanded the brand across many markets.</p><p><b>Business today:</b> Starbucks is a global coffeehouse company; Schultz is its former longtime CEO and remains a prominent business figure.</p><p><b>Lesson:</b> A clear customer experience can differentiate a business.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Oprah_Winfrey_2011.jpg" alt="Oprah Winfrey" onerror="this.style.display='none'"><div class="leader-body"><h3>Oprah Winfrey</h3><p>USA · Harpo Productions</p><details><summary>Read her journey</summary><p><b>Early life:</b> Grew up with financial hardship and began working in radio and television while young.</p><p><b>Beginning:</b> Built a career as a broadcaster and became the host of a nationally successful talk show.</p><p><b>Challenges and growth:</b> Used her media platform to launch Harpo Productions and expand into television, publishing and other ventures.</p><p><b>Business today:</b> Harpo remains her production company and she continues to be a major media entrepreneur and investor.</p><p><b>Lesson:</b> Build expertise and a trusted personal brand over time.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sara_Blakely.jpg" alt="Sara Blakely" onerror="this.style.display='none'"><div class="leader-body"><h3>Sara Blakely</h3><p>USA · Spanx</p><details><summary>Read her journey</summary><p><b>Early life:</b> Worked in sales before starting her company.</p><p><b>Beginning:</b> Developed an idea for a new type of shaping undergarment and used personal savings to develop the first product.</p><p><b>Challenges and growth:</b> Faced repeated rejections while approaching manufacturers and retailers, then built demand through product demonstrations and retail distribution.</p><p><b>Business today:</b> Spanx became a major shapewear and apparel brand; it was acquired by Blackstone in 2021.</p><p><b>Lesson:</b> Test a practical idea and explain its value clearly.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jan_Koum.jpg" alt="Jan Koum" onerror="this.style.display='none'"><div class="leader-body"><h3>Jan Koum</h3><p>Ukraine / USA · WhatsApp</p><details><summary>Read his journey</summary><p><b>Early life:</b> Immigrated to the United States with his family and learned computer networking.</p><p><b>Beginning:</b> Worked in technology before co-founding WhatsApp with Brian Acton in 2009.</p><p><b>Challenges and growth:</b> Focused on a simple, reliable messaging product and grew its global user base.</p><p><b>Business today:</b> WhatsApp is part of Meta Platforms following its 2014 acquisition.</p><p><b>Lesson:</b> Solve one common problem with a simple, dependable product.</p></details></div></article>
+      <article class="leader-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Indra_Nooyi_-_World_Economic_Forum_2010.jpg" alt="Indra Nooyi" onerror="this.style.display='none'"><div class="leader-body"><h3>Indra Nooyi</h3><p>India / USA · PepsiCo</p><details><summary>Read her journey</summary><p><b>Early life:</b> Born in Chennai, studied in India and later pursued management education in the United States.</p><p><b>Beginning:</b> Built a career in consulting and corporate strategy before joining PepsiCo.</p><p><b>Challenges and growth:</b> Led major strategy and portfolio changes and became PepsiCo’s CEO in 2006.</p><p><b>Business today:</b> PepsiCo remains a major global food and beverage company; Nooyi is its former chair and CEO.</p><p><b>Lesson:</b> Strategic thinking and leadership can shape large organisations.</p></details></div></article>
+    </div>
+    <p class="notice" style="margin-top:18px">Photo note: portraits are loaded from Wikimedia Commons when available; an unavailable image will not stop the website from opening. Company status and leadership roles can change, so check official company pages for the latest updates.</p>
+  </div>
+</div>
+
+</main><footer>BBA — Banking, Business & Analytics • Learn. Explore. Grow.</footer>
+<script>
+const courses={
+"Banking":{
+desc:"Understand how banks work, how money moves through the banking system and how banks manage customers, credit and risk.",
+Beginner:[
+["What is a bank?","A bank is a financial institution that accepts deposits, provides payment services and lends money. It connects people who save with people and businesses that need funds.","A student deposits ₹1,000 in a savings account. A bank records the deposit as a liability because it owes that money to the customer.","Customer deposits → Bank → Payments and loans","banking basics what is a bank explained for beginners"],
+["Types of banks","Commercial banks serve individuals and businesses. Central banks manage monetary policy and currency systems. Cooperative and small finance banks serve particular needs under local regulation.","A shop owner may use a commercial bank current account for business payments; a central bank influences economy-wide money and interest-rate conditions.","Central bank → Banking system → Households and businesses","types of banks commercial central cooperative explained"],
+["Bank accounts and deposits","Common account types include savings accounts, current accounts and term deposits. Features, eligibility and interest depend on the bank and applicable rules.","A current account is commonly used by a shop for frequent business transactions. A savings account is commonly used for personal savings.","Customer → Account → Deposit / Withdrawal / Transfer","savings account current account fixed deposit explained"],
+["Interest and simple interest","Interest is the cost of borrowing money or the return paid for saving or lending. Simple interest is calculated on the original principal.","For ₹10,000 at 5% simple annual interest for 2 years: SI = 10,000 × 5 × 2 / 100 = ₹1,000.","Principal + Rate + Time → Interest","simple interest banking explained examples"],
+["Digital banking and payments","Digital banking lets customers use online or mobile channels for balances, transfers and service requests. Payment systems move money between payer and receiver.","A customer uses a bank app to transfer money to a shop. The payment system routes the transaction and the accounts are updated.","Payer → Payment system → Receiver","digital banking UPI NEFT RTGS explained India"]
+],
+Intermediate:[
+["Loans and credit","A loan is money borrowed under an agreement to repay principal and applicable interest. Credit assessment considers repayment capacity, income, existing obligations and credit history.","A borrower takes a ₹50,000 education-related loan. The repayment schedule specifies instalments, interest terms and due dates.","Application → Assessment → Approval → Disbursement → Repayment","loan process credit appraisal banking explained"],
+["EMI and amortisation","An EMI is a periodic payment that includes interest and principal. In a standard reducing-balance loan, the interest portion generally falls as principal is repaid.","For each month, interest is calculated on the outstanding principal; the rest of the EMI reduces the principal balance.","EMI = Interest portion + Principal portion","EMI calculation amortization schedule explained"],
+["KYC and customer due diligence","Know Your Customer processes help regulated institutions verify identity and understand customer relationships. Requirements depend on local regulation and account type.","A bank checks permitted identity and address documents before opening an account, following applicable rules.","Customer information → Verification → Risk review → Account service","KYC customer due diligence banking explained"],
+["Bank financial statements","A bank balance sheet includes assets such as loans and investments, and liabilities such as deposits and borrowings. Income includes interest and fees; expenses include funding and operating costs.","A bank earns interest on loans and pays interest on deposits. The difference contributes to net interest income before other costs.","Assets = Liabilities + Equity","bank balance sheet income statement explained"],
+["Non-performing assets and provisioning","A stressed or non-performing loan is one where repayment is overdue according to the applicable regulatory definition. Banks recognise expected losses through provisions under relevant rules.","If a borrower stops making scheduled repayments, the bank monitors the account and may need to classify and provision according to regulation.","Loan monitoring → Delinquency → Classification → Provisioning","NPA non performing assets provisioning explained India"]
+],
+Advanced:[
+["Credit risk analysis","Credit risk is the possibility that a borrower or counterparty fails to meet obligations. Banks assess probability of default, loss given default and exposure at default.","A lender compares borrower cash flows, repayment history, collateral and sector conditions before estimating credit risk.","Borrower data → Risk rating → Limit decision → Monitoring","credit risk analysis PD LGD EAD explained"],
+["Liquidity and asset-liability management","Liquidity risk arises when an institution cannot meet obligations when due. Asset-liability management studies timing, repricing and funding differences across assets and liabilities.","If many deposits can be withdrawn quickly while loans are long term, the bank needs liquidity planning and diversified funding.","Deposits and funding ↔ Balance-sheet assets","bank liquidity risk asset liability management lecture"],
+["Capital adequacy","Bank capital provides a buffer against unexpected losses. Regulatory capital ratios compare eligible capital with risk-weighted assets under applicable standards.","A bank with more risk-weighted assets may need more eligible capital to meet regulatory requirements.","Capital adequacy ratio = Regulatory capital / Risk-weighted assets","Basel capital adequacy ratio risk weighted assets explained"],
+["Interest-rate risk in banking book","Changes in interest rates can affect a bank's earnings and the economic value of assets and liabilities. Repricing gaps and duration are common analytical tools.","If loan rates reset later than deposit costs, a rate change can affect the bank's net interest margin.","Rate-sensitive assets vs rate-sensitive liabilities","interest rate risk banking book duration gap explained"],
+["Banking regulation and Basel framework","Banking regulation sets standards for capital, liquidity, governance, disclosures and risk management. Basel standards provide internationally used frameworks implemented through local regulators.","A bank maps its capital and liquidity position to the rules adopted by its national regulator.","Governance + Capital + Liquidity + Supervision","Basel III banking regulation explained lecture"]
+]},
+"Business":{
+desc:"Learn how organisations create value, serve customers, manage people, measure performance and compete.",
+Beginner:[
+["What is business?","A business organises people and resources to provide goods or services that solve customer needs. It must understand customers, costs and value.","A campus café buys ingredients, prepares snacks and sells them to students. It creates value by providing convenient food.","Customer need → Product or service → Value exchange","what is business introduction business studies lecture"],
+["Types of business ownership","Common forms include sole proprietorship, partnership and companies. Their legal responsibilities, ownership and governance differ by jurisdiction.","One person running a small design service may choose a sole proprietorship; founders seeking shared ownership may consider a company structure after professional advice.","Owner(s) → Legal structure → Business operations","types of business ownership sole proprietorship partnership company"],
+["Business environment and stakeholders","A business is affected by customers, employees, suppliers, competitors, government, technology and economic conditions.","A rise in ingredient prices affects a café's suppliers, costs, menu prices and customers.","External environment ↔ Business ↔ Stakeholders","business environment stakeholders explained"],
+["Business models and revenue","A business model explains how an organisation creates, delivers and captures value. Revenue models include sales, subscriptions, commissions and advertising.","A learning platform may offer free lessons and charge for optional advanced courses; this is a freemium model.","Value proposition → Customer → Revenue model","business model canvas revenue models explained"],
+["Introduction to marketing","Marketing identifies customer needs and communicates the value of a product or service. The 4Ps are product, price, place and promotion.","A bakery decides what to sell, its price, where customers can buy it and how to promote it.","Product + Price + Place + Promotion","marketing mix 4Ps explained for beginners"]
+],
+Intermediate:[
+["Market research and segmentation","Market research gathers evidence about customers and competitors. Segmentation groups customers with similar needs or behaviours.","A tutoring service surveys students and finds that some need exam revision while others need career skills; it can design different offers.","Research → Segments → Target market → Positioning","market research segmentation targeting positioning lecture"],
+["Operations and supply chain","Operations turn inputs into goods or services. Supply chains coordinate sourcing, production, storage and delivery.","A clothing business sources fabric, manufactures garments, stores inventory and ships orders to customers.","Suppliers → Inputs → Operations → Delivery → Customer","operations management supply chain explained"],
+["Human resource management","HRM covers workforce planning, recruitment, training, performance, wellbeing and workplace policies.","A growing company identifies a skills gap, recruits a suitable employee and provides onboarding and training.","Plan → Recruit → Develop → Evaluate","human resource management basics lecture"],
+["Business accounting and statements","Accounting records transactions and summarises performance. The income statement, balance sheet and cash-flow statement answer different questions.","Revenue ₹1,00,000 minus expenses ₹75,000 gives illustrative profit of ₹25,000 before considering other items and accounting adjustments.","Transactions → Ledger → Trial balance → Financial statements","financial statements income statement balance sheet cash flow explained"],
+["Business strategy and competition","Strategy is a set of choices about where and how an organisation competes. It considers customers, capabilities, competitors and long-term value.","A small retailer may compete through specialised service rather than trying to match every large competitor's price.","Customer needs + Capabilities + Competition → Strategy","business strategy competitive advantage lecture"]
+],
+Advanced:[
+["Corporate strategy and diversification","Corporate strategy decides which markets or businesses an organisation should operate in and how activities create value across the group.","A company considers entering a related service market only after evaluating capability, demand, cost and risk.","Portfolio of businesses → Resource allocation → Group value","corporate strategy diversification lecture"],
+["Financial planning and budgeting","Financial planning estimates revenue, costs, cash needs and funding. Variance analysis compares actual results with a budget.","If a project budget is ₹2 lakh but actual spending is ₹2.2 lakh, managers investigate the ₹20,000 adverse variance.","Plan → Budget → Actual results → Variance analysis","financial planning budgeting variance analysis lecture"],
+["Leadership and organisational design","Leadership aligns people around goals. Organisational design defines roles, decision rights, reporting and coordination.","A project team assigns a product lead, finance lead and operations lead with clear responsibilities.","Goals → Roles → Decisions → Accountability","leadership organisational design business lecture"],
+["Business valuation fundamentals","Valuation estimates the economic value of a business using methods such as discounted cash flow and comparable companies. Results depend on assumptions.","A DCF model estimates future free cash flows and discounts them to present value using a rate reflecting risk and capital costs.","Forecast cash flows → Discount → Present value","business valuation DCF comparable companies lecture"],
+["Governance, ethics and sustainability","Governance sets oversight and accountability. Ethical and sustainability analysis considers impacts on stakeholders and long-term resilience.","A company evaluates supplier labour standards and environmental impacts as part of responsible procurement.","Board oversight → Controls → Disclosure → Accountability","corporate governance business ethics sustainability lecture"]
+]},
+"E-Business":{
+desc:"Study how organisations use websites, apps, platforms, digital payments and data to conduct business.",
+Beginner:[
+["What is E-Business?","E-business uses digital technologies to support business activities such as sales, customer service, procurement, communication and internal operations. E-commerce is one part of e-business.","A shop uses a website for orders, email for customer support and software to track inventory.","Digital tools → Business processes → Customers and partners","e business vs ecommerce explained"],
+["E-commerce business models","B2C sells from businesses to consumers; B2B involves business transactions; C2C connects consumers; C2B lets individuals offer value to businesses.","An online retailer selling shoes to a customer is B2C. A wholesaler selling stock to a retailer is B2B.","Business ↔ Platform ↔ Customer / Business","B2B B2C C2C C2B ecommerce models explained"],
+["Websites, domains and hosting","A domain is a human-readable web address. Hosting stores website files on a server. A browser requests pages using web protocols.","A student enters a website domain; DNS helps locate the server and the browser requests the webpage.","Browser → DNS → Web server → Web page","domain DNS hosting website explained beginners"],
+["Digital customer journey","The customer journey includes awareness, consideration, purchase, service and retention. Businesses improve each stage by reducing friction and building trust.","A learner discovers a course through a post, reads its details, signs up and later receives course updates.","Awareness → Consideration → Purchase → Service","digital customer journey funnel explained"],
+["Online payments and checkout","An online checkout collects order details and connects to a payment provider. Secure systems handle authorisation and payment status.","A customer places an order; the payment provider returns a success or failure status to the merchant website.","Cart → Checkout → Payment provider → Order status","online payment gateway process explained"]
+],
+Intermediate:[
+["E-commerce operations and fulfilment","Digital selling requires product data, inventory control, order processing, shipping, returns and customer support.","When an order arrives, inventory is checked, the item is packed, shipped and marked delivered.","Order → Inventory → Pack → Ship → Support","ecommerce operations order fulfillment explained"],
+["Digital marketing and SEO","Digital marketing uses online channels to reach audiences. SEO improves the visibility of useful pages in unpaid search results.","A course page uses a clear title, helpful content and descriptive headings so search engines and students can understand it.","Audience → Content → Search / Social → Website","SEO digital marketing fundamentals lecture"],
+["Customer relationship management","CRM systems organise customer interactions, enquiries, sales activity and service history while requiring responsible data handling.","A support team records a student's issue and follows up until it is resolved.","Customer touchpoints → CRM record → Service follow-up","CRM customer relationship management explained"],
+["E-business metrics","Metrics include conversion rate, average order value, cart abandonment, customer acquisition cost and retention. Definitions must be consistent.","If 1,000 visitors produce 30 purchases, the conversion rate is 3%.","Visitors → Actions → Conversion → Retention","ecommerce KPIs conversion rate CAC AOV explained"],
+["Platform strategy and network effects","A platform connects different user groups. Network effects occur when participation by one group increases value for another group.","A marketplace becomes more useful to buyers when more trusted sellers join, and more useful to sellers when more buyers arrive.","More participants → More matching opportunities → Platform value","platform business model network effects lecture"]
+],
+Advanced:[
+["E-business architecture and integrations","Digital business systems connect front-end interfaces, application services, databases and external services through defined interfaces.","A store website sends an order to its backend, which updates inventory and requests payment status from a payment provider.","Frontend → API / Backend → Database and services","ecommerce system architecture API backend database lecture"],
+["Cybersecurity, privacy and trust","Digital businesses protect accounts and information through access controls, secure development, encryption in transit, monitoring and privacy-aware data practices.","A business limits staff access to customer records based on job responsibilities and reviews access regularly.","Identity → Access control → Monitoring → Response","cybersecurity fundamentals ecommerce privacy lecture"],
+["Digital transformation and automation","Digital transformation redesigns processes using technology, data and organisational change—not merely adding software.","A business replaces manual order tracking with an integrated system and trains staff to use the new workflow.","Process review → Technology → Adoption → Measurement","digital transformation business process automation lecture"],
+["E-business analytics and experimentation","Analytics measures user behaviour. A/B testing compares versions under a controlled design while accounting for sample size and bias.","A learning site tests two signup page designs and compares completed registrations, not just clicks.","Hypothesis → Experiment → Measure → Learn","A B testing experimentation digital product analytics lecture"],
+["Digital business risk and continuity","Digital operations face service outages, supplier dependencies, fraud, data loss and reputational risks. Continuity planning prepares recovery processes.","An online store documents how to communicate with customers and restore service after a provider outage.","Identify risk → Prepare controls → Respond → Recover","business continuity disaster recovery digital business lecture"]
+]},
+"Financial Literacy":{
+desc:"Build a responsible understanding of personal finance, accounting language, financial markets and risk.",
+Beginner:[
+["Income, expenses and saving","Income is money received; expenses are money spent. Saving is the portion of income not spent during a period.","If monthly income is ₹20,000 and expenses are ₹16,000, the difference is ₹4,000 before other adjustments.","Income − Expenses = Surplus or deficit","personal finance budgeting basics lecture"],
+["Budgeting","A budget is a plan for expected income and spending. It helps people compare plans with actual activity.","A student lists transport, books, food and phone expenses, then compares them with available monthly funds.","Income plan → Expense plan → Track actuals","how to make a budget for students lecture"],
+["Inflation and purchasing power","Inflation is a sustained rise in the general price level. When prices rise, the same amount of money buys fewer goods and services.","If a basket costs ₹100 and later costs ₹105, its price has risen by 5%.","Price level rises → Purchasing power may fall","inflation purchasing power explained"],
+["Simple and compound interest","Simple interest is calculated on original principal. Compound interest is calculated on principal plus previously accumulated interest.","₹1,000 at 10% compounded annually becomes ₹1,100 after year one and ₹1,210 after year two, before taxes or fees.","Compound amount = P(1 + r)^n","simple vs compound interest explained"],
+["Risk and return","Return measures gain or loss over a period. Risk describes uncertainty about outcomes; higher expected return does not guarantee a result.","Two savings or investment options may have different access, risk and return characteristics. Compare their terms rather than looking at one number.","Expected return ↔ Risk and uncertainty","risk and return finance explained beginners"]
+],
+Intermediate:[
+["Credit, borrowing and repayment","Credit allows a person or organisation to use funds now and repay later under agreed terms. Compare total cost, fees and repayment ability.","A loan's total cost depends on principal, interest rate, fees, repayment period and payment schedule.","Borrow → Use funds → Repay principal and cost","credit loans interest repayment explained"],
+["Financial statements","The income statement reports performance over a period; the balance sheet shows position at a date; cash flow reports cash movements.","A business can report accounting profit but still face cash pressure if customers have not paid invoices.","Income statement + Balance sheet + Cash flow","three financial statements explained"],
+["Diversification","Diversification spreads exposure across different assets or categories. It can reduce concentration risk but cannot remove all risk or guarantee gains.","Holding a mix of different asset types is less concentrated than depending on one company alone.","Many exposures → Lower concentration in one source","diversification portfolio risk explained Yale"],
+["Financial markets and instruments","Markets connect participants who raise and provide capital. Instruments include shares, bonds and other regulated financial contracts.","A share represents an ownership interest; a bond generally represents debt issued by an organisation or government.","Issuers ↔ Markets ↔ Investors","financial markets stocks bonds explained lecture"],
+["Fraud awareness and consumer protection","Financial safety includes checking official channels, protecting credentials, reviewing statements and reporting suspicious activity through legitimate channels.","A student should never share a one-time password with someone claiming to be support staff.","Verify → Protect information → Review → Report","financial fraud awareness consumer protection India"]
+],
+Advanced:[
+["Time value of money","Money available today can have a different value from the same amount in the future because of earning potential, inflation and risk.","At a 10% annual discount rate, ₹110 received in one year has a present value of ₹100.","PV = FV / (1 + r)^n","time value of money present value future value lecture"],
+["Net present value","NPV is the present value of expected cash inflows minus the initial and other relevant cash outflows. It depends on forecast and discount-rate assumptions.","A project with an initial outflow of ₹1,000 and a discounted future inflow of ₹1,150 has illustrative NPV of ₹150.","NPV = Σ[Cash flow / (1+r)^t] − Initial investment","net present value NPV explained example"],
+["Capital budgeting","Capital budgeting evaluates long-term projects using methods such as NPV, IRR and payback, alongside strategic and risk considerations.","A company compares two equipment projects using cash-flow forecasts, operating impact and uncertainty.","Project ideas → Forecast → Evaluate → Decide","capital budgeting NPV IRR payback lecture"],
+["Portfolio theory and asset allocation","Portfolio theory studies how combinations of assets affect expected return and risk. Correlation matters when combining exposures.","Two assets that do not move identically may produce a different overall risk profile when combined.","Asset weights + Returns + Correlations → Portfolio risk","portfolio theory asset allocation Yale lecture"],
+["Behavioural finance","Behavioural finance studies how psychology and cognitive biases influence financial decisions. Awareness can improve decision processes but does not eliminate uncertainty.","An investor may focus too strongly on recent price movements; a written decision framework can help encourage balanced evaluation.","Information → Human judgement and biases → Decisions","behavioural finance Robert Shiller Yale lecture"]
+]},
+"Business Analytics":{
+desc:"Turn business data into clear evidence using statistics, spreadsheets, visualisation and analytical methods.",
+Beginner:[
+["What is business analytics?","Business analytics uses data, quantitative methods and business knowledge to support decisions. It includes descriptive, diagnostic, predictive and prescriptive analysis.","A shop studies monthly sales to identify best-selling products and plan inventory.","Data → Analysis → Insight → Decision","business analytics introduction lecture"],
+["Types of analytics","Descriptive asks what happened; diagnostic asks why; predictive estimates what may happen; prescriptive compares possible actions.","A retailer reports sales fell, investigates stockouts, forecasts demand and evaluates replenishment options.","Descriptive → Diagnostic → Predictive → Prescriptive","four types of business analytics explained"],
+["Data types and data quality","Data may be numerical or categorical, structured or unstructured. Quality includes accuracy, completeness, consistency and timeliness.","A customer table with missing dates or duplicate IDs can produce misleading totals.","Collect → Clean → Validate → Analyse","data types data quality data cleaning lecture"],
+["Tables, charts and visualisation","Charts communicate patterns. Bar charts compare categories, line charts show change over time and scatter plots show relationships.","A line chart of monthly sales helps show seasonal patterns better than an unordered list of monthly totals.","Question → Choose chart → Label clearly → Interpret","data visualization charts basics lecture"],
+["Descriptive statistics","Mean, median, mode, range and standard deviation summarise data in different ways.","For 2, 3 and 10, the mean is 5, while the median is 3; the large value pulls the mean upward.","Mean = Sum of values / Number of values","descriptive statistics mean median mode explained"]
+],
+Intermediate:[
+["Excel and spreadsheet analysis","Spreadsheets organise data, calculate formulas, filter records and summarise information. Good practice includes clear labels and checking formulas.","Use SUM to total sales, AVERAGE to calculate average order value and a pivot table to summarise sales by region.","Raw data → Clean table → Formulas → Pivot table","Excel data analysis pivot tables tutorial"],
+["Probability and sampling","Probability describes uncertainty. Sampling uses part of a population to learn about the whole, with attention to representativeness and bias.","A survey of only one classroom may not represent all students in a college.","Population → Sample → Estimate → Uncertainty","probability sampling statistics lecture"],
+["Correlation and regression","Correlation measures the strength and direction of association between variables. Regression models relationships; association alone does not prove causation.","Advertising spend and sales may rise together, but other factors could also influence sales.","Variables → Model → Estimate relationship","correlation vs regression explained"],
+["KPIs and dashboards","A KPI is a measurable indicator linked to an objective. Dashboards present selected metrics with context, definitions and time periods.","A learning platform may track active learners, lesson completion and quiz performance, while defining each metric consistently.","Objective → KPI definition → Dashboard → Action","business KPIs dashboard design lecture"],
+["Hypothesis testing","Hypothesis testing uses sample evidence to evaluate a claim under a statistical framework. Results depend on assumptions, design and uncertainty.","A business compares average checkout time before and after a process change using a suitable study design.","Question → Hypotheses → Data → Test → Interpretation","hypothesis testing p value explained"]
+],
+Advanced:[
+["Time-series forecasting","Time-series analysis studies observations indexed over time. Trend, seasonality and irregular variation can affect forecasts.","A retailer analyses several years of monthly sales to estimate seasonal demand, then checks forecast errors.","Historical series → Pattern analysis → Forecast → Error check","time series forecasting business analytics lecture"],
+["SQL for business analytics","SQL retrieves and summarises relational data using SELECT, WHERE, GROUP BY, JOIN and aggregate functions.","A query can group orders by month and calculate total revenue for each month.","Database tables → SQL query → Result set","SQL for data analysis joins group by tutorial"],
+["Predictive modelling and machine learning","Predictive models learn patterns from data to estimate outcomes. A sound workflow separates training and test data and checks performance and bias.","A model estimates whether an order may be delayed using historical delivery features; its output is an estimate, not certainty.","Problem → Data → Train → Validate → Evaluate","machine learning predictive analytics business lecture"],
+["Decision analysis and optimisation","Decision analysis compares choices under constraints and uncertainty. Optimisation seeks the best feasible outcome for a defined objective.","A delivery company allocates a limited number of vehicles to routes while considering capacity and service requirements.","Objective + Constraints → Model → Feasible solution","business analytics optimization decision science lecture"],
+["Analytics governance and communication","Responsible analytics includes privacy, security, documentation, reproducibility, fairness and clear communication of limitations.","A dashboard labels estimates, explains data coverage and avoids presenting a correlation as proof of cause.","Reliable data → Responsible analysis → Clear communication","data governance responsible analytics lecture"]
+]}
+};
+let currentCourse="Banking",currentLevel="Beginner";
+const menu=document.getElementById('courseMenu');
+Object.keys(courses).forEach((name,i)=>{let b=document.createElement('button');b.className='course-btn'+(i===0?' active':'');b.textContent=['🏦 ','💼 ','🌐 ','💳 ','📊 '][i]+name;b.onclick=()=>selectCourse(name,b);menu.appendChild(b)});
+function selectCourse(name,btn){currentCourse=name;document.querySelectorAll('.course-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('courseIntro').innerHTML='<h2>'+name+'</h2><p class="muted">'+courses[name].desc+'</p>';renderLessons();document.getElementById('lessonDetail').classList.remove('show')}
+
+const newsFeeds = {
+ business: 'business finance companies economy',
+ india: 'India stock market NSE BSE Sensex Nifty companies',
+ world: 'global stock markets Wall Street business economy',
+ companies: 'company earnings stocks shares corporate announcements'
+};
+// Dated, publisher-linked fallback stories ensure the news panel is not blank
+// when a browser, network, or third-party RSS converter blocks the live feed.
+const verifiedNewsSnapshot = {
+ business: [
+  {title:'Indian shares end nearly flat as higher crude and rate concerns weigh',source:'Reuters',date:'17 Dec 2026',url:'https://www.reuters.com/world/india/indian-shares-poised-quiet-start-rising-oil-overshadows-eu-trade-pact-2026-12-17/'},
+  {title:'Stocks in news: Jio Financial, Hindalco, Maruti Suzuki and Patanjali Foods',source:'The Economic Times',date:'17 Dec 2026',url:'https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-jio-financial-services-hindalco-maruti-suzuki-patanjali-foods-and-sudeep-pharma/articleshow/136799673.cms'},
+  {title:'US stocks rally as technology and AI shares rebound',source:'The Economic Times',date:'17 Dec 2026',url:'https://m.economictimes.com/world/us/why-is-the-us-stock-market-staging-a-big-rally-today-dow-jumps-nearly-400-points-nasdaq-surges-2-4-and-sp-500-climbs-as-nvidia-surges-7-5-and-jobless-claims-fall-to-181000-this-thursday/articleshow/136825923.cms'}
+ ],
+ india: [
+  {title:'Indian shares end nearly flat; Nifty 50 and Sensex market wrap',source:'Reuters',date:'17 Dec 2026',url:'https://www.reuters.com/world/india/indian-shares-poised-quiet-start-rising-oil-overshadows-eu-trade-pact-2026-12-17/'},
+  {title:'Sensex and Nifty market live updates: closing bell and sector moves',source:'The Economic Times',date:'17 Dec 2026',url:'https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-jio-hindalco-share-price-17-december-2026/liveblog/136806568.cms'},
+  {title:'Stocks to watch: Kwality Wall’s, Patanjali, Dodla Dairy and HG Infra',source:'Business Standard',date:'17 Dec 2026',url:'https://www.business-standard.com/markets/news/stocks-to-watch-december-17-kwality-walls-patanjali-dodla-dairy-hg-infra-more-126121700103_1.html'}
+ ],
+ world: [
+  {title:'US stocks rally as Nvidia and other technology shares advance',source:'The Economic Times',date:'17 Dec 2026',url:'https://m.economictimes.com/world/us/why-is-the-us-stock-market-staging-a-big-rally-today-dow-jumps-nearly-400-points-nasdaq-surges-2-4-and-sp-500-climbs-as-nvidia-surges-7-5-and-jobless-claims-fall-to-181000-this-thursday/articleshow/136825923.cms'},
+  {title:'Global market developments and US stocks to watch',source:'The Economic Times',date:'17 Dec 2026',url:'https://m.economictimes.com/world/business/us-stocks-to-watch-today-december-17-nvidia-jumps-over-5-as-dow-sp-500-and-nasdaq-futures-rally-nasdaq-100-leads-with-1-88-gain-ahead-of-lutnick-testimony/articleshow/136819552.cms'}
+ ],
+ companies: [
+  {title:'Jio Financial, Hindalco, Maruti Suzuki and Patanjali Foods in focus',source:'The Economic Times',date:'17 Dec 2026',url:'https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-jio-financial-services-hindalco-maruti-suzuki-patanjali-foods-and-sudeep-pharma/articleshow/136799673.cms'},
+  {title:'Maruti Suzuki and BPCL announce vehicle service touchpoint plan',source:'Business Standard',date:'17 Dec 2026',url:'https://www.business-standard.com/markets/news/stocks-to-watch-december-17-kwality-walls-patanjali-dodla-dairy-hg-infra-more-126121700103_1.html'},
+  {title:'Nvidia and US technology shares rally; Micron earnings in focus',source:'The Economic Times',date:'17 Dec 2026',url:'https://m.economictimes.com/world/us/why-is-the-us-stock-market-staging-a-big-rally-today-dow-jumps-nearly-400-points-nasdaq-surges-2-4-and-sp-500-climbs-as-nvidia-surges-7-5-and-jobless-claims-fall-to-181000-this-thursday/articleshow/136825923.cms'}
+ ]
+};
+let activeNewsFeed = 'business';
+let newsAutoTimer = null;
+
+function renderNewsSnapshot(message) {
+ const list = document.getElementById('liveNewsList');
+ const items = verifiedNewsSnapshot[activeNewsFeed] || verifiedNewsSnapshot.business;
+ list.innerHTML = '<div class="notice">' + message + ' These are dated publisher reports, not live market quotes.</div>' + items.map(item =>
+  '<div class="lesson"><div><b>' + escapeNews(item.title) + '</b><p class="muted">' + escapeNews(item.source) + ' · ' + escapeNews(item.date) + '</p></div><a class="primary" href="' + safeNewsUrl(item.url) + '" target="_blank" rel="noopener">Read story ↗</a></div>'
+ ).join('') + '<p class="muted" style="margin-top:12px">For newer headlines, use the Refresh button or search a company below.</p>';
+}
+function loadNewsFeed(feed, btn) {
+ activeNewsFeed = feed;
+ document.querySelectorAll('#marketnews .level').forEach(b => b.classList.remove('active'));
+ if (btn) btn.classList.add('active');
+ renderNewsSnapshot('Loading latest ' + feed + ' headlines…');
+ loadMarketNews();
+}
+async function loadMarketNews() {
+ const list = document.getElementById('liveNewsList');
+ const stamp = document.getElementById('newsUpdated');
+ if (!list || !stamp) return;
+ if (!list.dataset.hasNews) renderNewsSnapshot('Checking the news feed…');
+ const query = encodeURIComponent(newsFeeds[activeNewsFeed] || newsFeeds.business);
+ const rss = 'https://news.google.com/rss/search?q=' + query + '&hl=en-IN&gl=IN&ceid=IN:en';
+ try {
+  const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 9000);
+  const response = await fetch(endpoint, {signal:controller.signal,cache:'no-store'});
+  clearTimeout(timeout);
+  if (!response.ok) throw new Error('Feed unavailable');
+  const data = await response.json();
+  if (data.status !== 'ok' || !data.items || !data.items.length) throw new Error('No headlines');
+  list.innerHTML = data.items.slice(0, 15).map(item => {
+   const title = escapeNews(item.title || 'News update');
+   const source = escapeNews((item.author || 'News publisher').slice(0, 100));
+   const date = item.pubDate ? new Date(item.pubDate).toLocaleString() : 'Publication time unavailable';
+   const link = safeNewsUrl(item.link);
+   return '<div class="lesson"><div><b>' + title + '</b><p class="muted">' + source + ' · ' + escapeNews(date) + '</p></div><a class="primary" href="' + link + '" target="_blank" rel="noopener">Read story ↗</a></div>';
+  }).join('');
+  list.dataset.hasNews = 'true';
+  stamp.textContent = 'Feed checked: ' + new Date().toLocaleString();
+ } catch (err) {
+  renderNewsSnapshot('Live feed could not connect just now. Showing the latest available publisher-linked news snapshot (17 Dec 2026).');
+  stamp.textContent = 'Live feed unavailable · showing dated news';
+ }
+ if (!newsAutoTimer) newsAutoTimer = setInterval(() => {
+  if (document.getElementById('marketnews').style.display !== 'none') loadMarketNews();
+ }, 300000);
+}
+function escapeNews(value) {
+ return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function safeNewsUrl(value) {
+ try { const u = new URL(value); return u.protocol === 'https:' ? u.href : '#'; }
+ catch (e) { return '#'; }
+}
+function searchCompanyNews() {
+ const q = document.getElementById('companyNewsQuery').value.trim();
+ if (!q) { alert('Please enter a company name or ticker.'); return; }
+ window.open('https://www.google.com/search?tbm=nws&q=' + encodeURIComponent(q + ' stock business news'), '_blank', 'noopener');
+}
+
+function finishCourseSelection(){renderLessons();document.getElementById('lessonDetail').classList.remove('show')}
+
+function setLevel(level,btn){currentLevel=level;document.querySelectorAll('.level').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderLessons();document.getElementById('lessonDetail').classList.remove('show')}
+function renderLessons(){let list=document.getElementById('lessonList');list.innerHTML='';courses[currentCourse][currentLevel].forEach((x,i)=>{let div=document.createElement('div');div.className='lesson';div.innerHTML='<div><b>'+String(i+1).padStart(2,'0')+'. '+x[0]+'</b><div class="muted" style="font-size:13px;margin-top:5px">'+currentLevel+' level</div></div><button>Study topic →</button>';div.querySelector('button').onclick=()=>openLesson(i);list.appendChild(div)})}
+function openLesson(i){let x=courses[currentCourse][currentLevel][i],d=document.getElementById('lessonDetail');let query=encodeURIComponent(x[4]+' lecture');d.innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><h3>Concept diagram</h3><div class="diagram"><div class="flow">'+x[3].split(' → ').map((s,j)=>'<span class="node">'+s+'</span>'+ (j<x[3].split(' → ').length-1?'<span class="arrow">→</span>':'')).join('')+'</div></div><h3>Practical example</h3><div class="example">'+x[2]+'</div><h3>Expert video lecture</h3><p class="muted">Open a topic-specific YouTube search. Choose a lecture from a university, verified educator or qualified professional; check the instructor, date and syllabus.</p><div class="resource"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+query+'">▶ Find YouTube lectures</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('Yale Harvard MIT '+x[4]+' lecture')+'">🎓 Search university lectures</a></div><p class="notice" style="margin-top:18px">Study tip: Write the definition in your own words, redraw the diagram, solve the example yourself and then explain the topic without looking at the notes.</p>';d.classList.add('show');d.scrollIntoView({behavior:'smooth',block:'start'})}
+function showView(id,btn){['academy','roadmap','resources','journeys','marketnews','historical'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');closeMainMenu();window.scrollTo({top:0,behavior:'smooth'});if(id==='marketnews')loadMarketNews();if(id==='historical')renderHistoryChart()}
+function toggleMainMenu(){const menu=document.getElementById('mainMenu');const btn=document.getElementById('menuToggle');const opened=menu.classList.toggle('open');btn.setAttribute('aria-expanded',opened?'true':'false')}
+function closeMainMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
+function menuGo(id){const navButton=[...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick').includes("'"+id+"'"));showView(id,navButton||null)}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))closeMainMenu()});
+let historySymbol='NSE:NIFTY',historyName='NIFTY 50 · India',historyPeriod='12M';
+function renderHistoryChart(){
+ const holder=document.getElementById('historyChart'); if(!holder)return;
+ holder.innerHTML='';
+ const config={autosize:true,symbol:historySymbol,interval:'D',timezone:'Asia/Kolkata',theme:'light',style:'1',locale:'en',toolbar_bg:'#f1f5f3',enable_publishing:false,hide_top_toolbar:false,hide_legend:false,save_image:false,container_id:'tv_history_chart_inner',support_host:'https://www.tradingview.com',allow_symbol_change:true,details:true,calendar:false,hotlist:false,withdateranges:true,range:historyPeriod};
+ const wrapper=document.createElement('div');wrapper.className='tradingview-widget-container';wrapper.style.height='100%';wrapper.style.width='100%';
+ const container=document.createElement('div');container.className='tradingview-widget-container__widget';container.style.height='calc(100% - 32px)';container.style.width='100%';wrapper.appendChild(container);holder.appendChild(wrapper);
+ const script=document.createElement('script');script.type='text/javascript';script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.innerHTML=JSON.stringify(config);wrapper.appendChild(script);
+ document.getElementById('historyCaption').textContent=historyName+' — '+({'12M':'1 Year','36M':'3 Years','60M':'5 Years','84M':'7 Years','120M':'10 Years'}[historyPeriod]||'Historical')+' view';
+ document.getElementById('historySourceLink').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(historySymbol);
+}
+function setHistorySymbol(symbol,name){historySymbol=symbol;historyName=name;renderHistoryChart()}
+function setHistoryPeriod(period,btn){historyPeriod=period;document.querySelectorAll('#historyPanel [data-period]').forEach(b=>b.classList.toggle('active',b===btn));renderHistoryChart()}
+function searchHistoryTicker(){const market=document.getElementById('historyMarket').value;const ticker=document.getElementById('historyTicker').value.trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'');if(!ticker){alert('Please enter a listed company ticker.');return;}historySymbol=market+':'+ticker;historyName=ticker+' · '+market;renderHistoryChart()}
+function calculateHistoryPL(){const buy=Number(document.getElementById('plBuy').value),now=Number(document.getElementById('plNow').value),qty=Number(document.getElementById('plQty').value),out=document.getElementById('plResult');if(!(buy>0&&now>=0&&qty>0)){out.textContent='Please enter a purchase price above zero, a comparison price of zero or more, and a quantity above zero.';return;}const amount=(now-buy)*qty,pct=((now-buy)/buy)*100;out.textContent=(amount>=0?'Illustrative gain: ':'Illustrative loss: ')+(amount>=0?'':'−')+Math.abs(amount).toFixed(2)+' ('+pct.toFixed(2)+'%). Purchase value: '+(buy*qty).toFixed(2)+'. Comparison value: '+(now*qty).toFixed(2)+'. Excludes fees, taxes, dividends, corporate actions and inflation.'}
+renderLessons();
+</script>
+</body></html>
